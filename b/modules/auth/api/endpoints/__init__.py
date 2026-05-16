@@ -1,34 +1,38 @@
 '''
+Endpoints of Auth:
 
-Authentication
-    POST   /auth/register
-    POST   /auth/login
-    POST   /auth/logout
-    POST   /auth/refresh
-    GET    /auth/me
-
-
-Password
-    POST   /auth/forgot-password
-    POST   /auth/reset-password
-    POST   /auth/change-password
+    Authentication
+        POST   /auth/register ✅
+        POST   /auth/login ✅
+        POST   /auth/logout ✅
+        POST   /auth/refresh
+        GET    /auth/me
 
 
-Verification
-    POST   /auth/send-verification
-    POST   /auth/verify-email
-    POST   /auth/verify-otp
+    Password
+        POST   /auth/forgot-password
+        POST   /auth/reset-password
+        POST   /auth/change-password
 
 
-Session/Device
-    GET    /auth/sessions
-    DELETE /auth/sessions/{id}
-    DELETE /auth/sessions/all
+    Verification
+        POST   /auth/send-verification
+        POST   /auth/verify-email
+        POST   /auth/verify-otp
 
 
-OAuth
-    GET    /auth/google
-    GET    /auth/google/callback
+    Session/Device
+        POST   /sessions        -> create login session
+        DELETE /sessions/{id}   -> revoke/logout specific session
+        GET    /sessions        -> list active sessions/devices
+        GET    /sessions/me     -> current session info
+        DELETE /sessions/me     -> logout current session
+        POST   /sessions/refresh
+
+
+    OAuth
+        GET    /auth/google
+        GET    /auth/google/callback
 
 
 '''

@@ -7,16 +7,16 @@ from datetime import datetime
 
 
 # --------------------------- session ---------------------------
-class TypeAuthSessionIn(BaseModel):
-    user_id: int
+
+
+class TypeAuthSessionGetIn(BaseModel):
+    id: int | None
+    user_id: int | None
     token_hash: str | None
     
-    device_name: str | None
-    user_agent: str | None
-    ip_address: str | None
-    
-    
-class TypeAuthSessionOut(BaseModel):
+ 
+class TypeAuthSessionGetOut(BaseModel):
+    id: int
     user_id: int
     token_hash: str
     
@@ -26,13 +26,24 @@ class TypeAuthSessionOut(BaseModel):
     
     created_at: datetime
     expired_at: datetime
-    last_activity_at: datetime
     
-class TypeAuthSessionCrate(BaseModel):
+    expired_in: datetime
+
+class TypeAuthSessionOut(BaseModel):
+    session: TypeAuthSessionOut | None
+    expired_in: datetime | bool = False | None
+    message: str
+    status: bool | False
+    
+    
+class TypeAuthSessionCreateIn(BaseModel):
     user_id: int
     
-    device_name: str
-    user_agent: str
-    ip_address: str
+    device_name: str = ""
+    user_agent: str = ""
+    ip_address: str = ""
     
     
+
+class TypeAuthSessionVerifyOut(BaseModel):
+    pass

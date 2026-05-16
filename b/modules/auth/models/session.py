@@ -15,7 +15,7 @@ class Session(Base):
     
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(nullable=False, unique=True)
-    token_hash: Mapped[str] = mapped_column(nullable=False)
+    token_hash: Mapped[str] = mapped_column(nullable=False, unique=True)
     
     device_name: Mapped[str] = mapped_column(nullable=False)
     user_agent: Mapped[str] = mapped_column(nullable=False)
@@ -27,7 +27,7 @@ class Session(Base):
     
     __table_args__ = (
         Index('idx_user_id', 'user_id'),
-        # Index('idx_token_hash', 'token_hash'),
+        Index('idx_token_hash', 'token_hash'),
     )
     
     @property
